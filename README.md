@@ -31,11 +31,12 @@ Dashboard publicado
 El dashboard está disponible en Streamlit Community Cloud:
 
 URL:
-PENDIENTE - agregar enlace después del deployment
+https://global-power-plant-dashboard-j7ase665a7g8biymsxptku.streamlit.app/
 
 Captura del dashboard
 
-Agregar aquí una captura de pantalla del dashboard después de realizar el deployment.
+<img width="1837" height="916" alt="image" src="https://github.com/user-attachments/assets/ee588d76-6154-43e4-a91a-3273a7e18978" />
+
 
 Funcionalidades principales
 
