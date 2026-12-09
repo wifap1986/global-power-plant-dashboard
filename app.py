@@ -7,9 +7,34 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("Global Power Plant Database")
-st.write("Análisis interactivo de capacidad y generación eléctrica mundial")
+# -----------------------------
+# PORTADA
+# -----------------------------
 
+st.title("⚡ Global Power Plant Database")
+
+st.subheader(
+    "Análisis interactivo de capacidad y generación eléctrica mundial"
+)
+
+st.markdown(
+    """
+    **Programación para el Análisis de Datos**  
+    **Universidad Nacional Abierta y a Distancia - UNAD**  
+    **Estudiante:** Wilson Fernando Ariza Pineda  
+    2026
+
+    Este dashboard presenta los principales resultados del análisis
+    exploratorio de la **Global Power Plant Database**. La aplicación permite
+    explorar la distribución de las plantas eléctricas según el país, la fuente
+    primaria de energía y la capacidad instalada, así como analizar su relación
+    con la generación eléctrica estimada.
+
+    Utilice los filtros del panel lateral para explorar dinámicamente los datos.
+    """
+)
+
+st.divider()
 # Cargar datos
 df = pd.read_csv("global_power_plant_database.csv")
 
@@ -19,8 +44,22 @@ df = pd.read_csv("global_power_plant_database.csv")
 
 st.sidebar.header("Filtros")
 
-# Filtro categórico
-fuentes = sorted(df["fuel1"].dropna().unique())
+# Filtro por país
+paises = sorted(df["country_long"].dropna().unique())
+
+pais_seleccionado = st.sidebar.selectbox(
+    "Selecciona un país:",
+    options=["Todos"] + paises
+)
+
+# Crear un dataset temporal según el país seleccionado
+if pais_seleccionado != "Todos":
+    df_pais = df[df["country_long"] == pais_seleccionado].copy()
+else:
+    df_pais = df.copy()
+
+# Filtro por fuente de energía
+fuentes = sorted(df_pais["fuel1"].dropna().unique())
 
 fuentes_seleccionadas = st.sidebar.multiselect(
     "Selecciona la fuente de energía:",
@@ -28,9 +67,9 @@ fuentes_seleccionadas = st.sidebar.multiselect(
     default=fuentes
 )
 
-# Filtro numérico
-capacidad_min = float(df["capacity_mw"].min())
-capacidad_max = float(df["capacity_mw"].max())
+# Filtro por capacidad instalada
+capacidad_min = float(df_pais["capacity_mw"].min())
+capacidad_max = float(df_pais["capacity_mw"].max())
 
 rango_capacidad = st.sidebar.slider(
     "Rango de capacidad instalada (MW):",
@@ -39,15 +78,17 @@ rango_capacidad = st.sidebar.slider(
     value=(capacidad_min, capacidad_max)
 )
 
+
 # -----------------------------
 # APLICAR FILTROS
 # -----------------------------
 
-df_filtrado = df[
-    (df["fuel1"].isin(fuentes_seleccionadas)) &
-    (df["capacity_mw"] >= rango_capacidad[0]) &
-    (df["capacity_mw"] <= rango_capacidad[1])
+df_filtrado = df_pais[
+    (df_pais["fuel1"].isin(fuentes_seleccionadas)) &
+    (df_pais["capacity_mw"] >= rango_capacidad[0]) &
+    (df_pais["capacity_mw"] <= rango_capacidad[1])
 ]
+
 # -----------------------------
 # MÉTRICAS PRINCIPALES
 # -----------------------------
@@ -97,7 +138,7 @@ st.dataframe(
             "estimated_generation_gwh"
         ]
     ],
-    use_container_width=True
+    width="stretch"
 )
 import streamlit as st
 import pandas as pd
