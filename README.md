@@ -31,7 +31,7 @@ Dashboard publicado
 El dashboard está disponible en Streamlit Community Cloud:
 
 URL:
-https://global-power-plant-dashboard-j7ase665a7g8biymsxptku.streamlit.app/
+https://global-power-plant-dashboard-j7ase665a7g8biymsxptku.streamlit.app/  
 
 Captura del dashboard
 
